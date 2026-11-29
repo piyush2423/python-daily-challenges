@@ -1,0 +1,20 @@
+exhibition_name = input()
+
+case_sizes = list(map(int, input().split()))
+
+age = int(input())
+
+password = exhibition_name[0:3]
+print(password.upper())
+
+print(max(case_sizes))
+
+
+if age > 64:
+    print("8")
+elif age > 17:
+    print("12")
+elif age > 11:
+    print("8")
+else:
+    print("5")
