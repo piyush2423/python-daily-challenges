@@ -1,0 +1,47 @@
+# Read the number of booths
+n = int(input())
+
+total_power = 0
+
+for i in range(n):
+    # Read booth name and power usage
+    booth_name = input()
+    power = int(input())
+
+    # Extract vowels
+    vowels = []
+    for ch in booth_name:
+        if ch in "aeiouAEIOU":
+            vowels.append(ch)
+
+    # Reverse vowels
+    vowels.reverse()
+
+    # Reconstruct name with reversed vowels
+    modified_name = ""
+    vowel_index = 0
+
+    for ch in booth_name:
+        if ch in "aeiouAEIOU":
+            modified_name += vowels[vowel_index]
+            vowel_index += 1
+        else:
+            modified_name += ch
+
+    # Add to total power
+    total_power += power
+
+    # Print modified booth name
+    print(modified_name)
+
+# Calculate energy rating
+if total_power <= 500:
+    energy_rating = "A"
+elif total_power <= 1000:
+    energy_rating = "B"
+elif total_power <= 1500:
+    energy_rating = "C"
+else:
+    energy_rating = "D"
+
+print(energy_rating)
