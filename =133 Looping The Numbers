@@ -1,0 +1,17 @@
+def fizz_buzz(num):
+    if num % 21 == 0:  # divisible by both 3 and 7
+        return "FizzBuzz"
+    elif num % 3 == 0:
+        return "Fizz"
+    elif num % 7 == 0:
+        return "Buzz"
+    else:
+        return str(num)
+
+print("Welcome to FizzBuzz!")
+
+n = int(input())
+
+for i in range(1, n + 1):
+    print(fizz_buzz(i))
+
