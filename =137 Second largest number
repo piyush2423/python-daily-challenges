@@ -1,0 +1,7 @@
+def secondLargest(nums):
+    ordered = sorted(nums)
+    i = len(ordered) - 1
+    # Step left past every copy of the maximum.
+    while ordered[i] == ordered[-1]:
+        i -= 1
+    return ordered[i]
