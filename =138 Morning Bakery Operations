@@ -1,0 +1,35 @@
+# Read the baking queue (space-separated pastry names)
+queue = input().split()
+
+# Read the priority pastry name
+priority_pastry = input()
+
+# Read the weekly salary
+weekly_salary = int(input())
+
+# Read the vehicle type
+vehicle_type = input()
+
+# TODO: Move all orders of the priority pastry to the front of the queue
+# Hint: Create a new list with priority items first, then other items
+reorganized_queue = []
+priority_items = [pastry for pastry in queue if pastry == priority_pastry]
+other_items = [pastry for pastry in queue if pastry != priority_pastry]
+reorganized_queue = priority_items + other_items
+
+# TODO: Calculate the monthly salary (weekly salary * 4 weeks)
+monthly_salary = weekly_salary*4
+
+# TODO: Determine the toll based on vehicle type
+# bicycle -> €2, moped -> €5, van -> €10
+toll = 0
+if vehicle_type == "bicycle":
+    toll += 2
+if vehicle_type == "moped":
+    toll += 5
+if vehicle_type == "van":
+    toll += 10
+# Output the results
+print(' '.join(reorganized_queue))
+print(monthly_salary)
+print(toll)
