@@ -1,0 +1,54 @@
+def analyze_dispensing():
+    n = int(input().strip())
+    nums = list(map(int, input().split())) if n > 0 else []
+    k = int(input().strip())
+    flags = input().strip()
+
+    # 1. Longest streak of consecutive hours with identical pill counts
+    if n == 0:
+        longest_identical = 0
+    else:
+        longest_identical = 1
+        current_streak = 1
+        for i in range(1, n):
+            if nums[i] == nums[i - 1]:
+                current_streak += 1
+                if current_streak > longest_identical:
+                    longest_identical = current_streak
+            else:
+                current_streak = 1
+
+    # 2. Maximum 'C' in any K-hour window
+    if k <= 0 or k > n or n == 0:
+        max_controlled = 0
+    else:
+        window_c = sum(1 for ch in flags[:k] if ch == "C")
+        max_controlled = window_c
+        for i in range(k, n):
+            if flags[i] == "C":
+                window_c += 1
+            if flags[i - k] == "C":
+                window_c -= 1
+            if window_c > max_controlled:
+                max_controlled = window_c
+
+    # 3. Longest consecutive run with total pills strictly less than K
+    longest_under_k = 0
+    running_sum = 0
+    left = 0
+    for right in range(n):
+        running_sum += nums[right]
+        while left <= right and running_sum >= k:
+            running_sum -= nums[left]
+            left += 1
+        window_len = right - left + 1
+        if window_len > longest_under_k:
+            longest_under_k = window_len
+
+    print(longest_identical)
+    print(max_controlled)
+    print(longest_under_k)
+
+
+if __name__ == "__main__":
+    analyze_dispensing()
