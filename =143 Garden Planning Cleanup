@@ -1,0 +1,16 @@
+plant = input()
+plant = plant.replace('a', '')
+
+donations = list(map(int, input().split()))
+
+total = 0
+for amount in donations:
+    if amount > 0:
+        total += amount
+
+years = int(input())
+
+lifetime = total * years
+
+print(plant)
+print(lifetime)
